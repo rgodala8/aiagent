@@ -1,6 +1,6 @@
 # AI Agent - Email & Voice Call Assistant
 
-An intelligent AI agent that can send emails and make phone calls using natural language. Built with LlamaIndex and GPT-4o-mini in under 100 lines of code.
+An intelligent AI agent that can send emails and make phone calls using natural language. Built with LlamaIndex and GPT-4o-mini.
 
 ## ✨ Features
 

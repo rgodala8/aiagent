@@ -1,183 +1,125 @@
-# AI Agent - Built in <100 Lines of Code
+# AI Agent - Email & Voice Call Assistant
 
-A powerful AI agent built with LlamaIndex, Arcade, and Vapi that can send emails and make voice calls. This project demonstrates how to build a production-ready AI agent quickly.
+An intelligent AI agent that can send emails and make phone calls using natural language. Built with LlamaIndex and GPT-4o-mini in under 100 lines of code.
 
-## 🚀 Features
+## ✨ Features
 
-- **Email Integration**: Send emails via Arcade (Gmail integration)
-- **Voice Calls**: Make phone calls using Vapi
-- **GPT-4o-mini**: Powered by OpenAI's latest model
-- **Multi-step Reasoning**: Handles complex, multi-step tasks
-- **REST API**: FastAPI server for easy integration
-- **Docker Support**: Containerized deployment ready
-
-## 📋 Prerequisites
-
-- Python 3.9+
-- OpenAI API key
-- Arcade API key (for Gmail)
-- Vapi API key (for voice calls)
-
-## 🛠️ Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/aiagent.git
-   cd aiagent
-   ```
-
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   pip install fastapi uvicorn  # For API server
-   ```
-
-3. **Set up API keys**
-   ```bash
-   # Copy the template
-   cp config_template.txt .env
-   
-   # Edit .env with your API keys
-   nano .env
-   ```
-   
-   Or use the interactive setup:
-   ```bash
-   python3 setup_keys.py
-   ```
-
-## 🧪 Testing
-
-### Run Test Suite
-```bash
-python3 test_suite.py
-```
-
-### Manual Testing
-```bash
-python3 test_agent.py
-```
-
-### Test Individual Components
-```python
-from agent import chat
-response = chat("What tools do you have?")
-print(response)
-```
+- 📧 **Send Emails** - Send emails via Gmail integration (Arcade)
+- 📞 **Make Phone Calls** - Place voice calls with custom scripts (Vapi)
+- 🤖 **AI-Powered** - Uses GPT-4o-mini for intelligent task planning
+- 🔗 **REST API** - FastAPI server for easy integration
+- 🐳 **Docker Ready** - Containerized deployment included
 
 ## 🚀 Quick Start
 
-### Option 1: Direct Usage
+### 1. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+pip install fastapi uvicorn  # For API server
+```
+
+### 2. Set Up API Keys
+
+Create a `.env` file with your API keys:
+
+```bash
+python3 setup_keys.py
+```
+
+Or manually create `.env`:
+```
+OPENAI_API_KEY=your_openai_key
+ARCADE_API_KEY=your_arcade_key
+VAPI_API_KEY=your_vapi_key
+```
+
+### 3. Run the Agent
+
+**Option A: Direct Usage**
 ```bash
 python3 agent.py
 ```
 
-### Option 2: API Server (Recommended)
+**Option B: API Server (Recommended)**
 ```bash
-# Start the API server
 python3 api_server.py
-
-# Or with uvicorn
-uvicorn api_server:app --host 0.0.0.0 --port 8000 --reload
 ```
+Then visit: http://localhost:8000/docs
 
-Visit http://localhost:8000/docs for interactive API documentation.
-
-### Option 3: Docker
-```bash
-# Build and run
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
+**Option C: Interactive Python**
+```python
+from agent import chat
+chat("Send an email to test@example.com with subject 'Hello'")
 ```
 
 ## 📡 API Usage
 
-### Chat Endpoint
+Start the server:
+```bash
+python3 api_server.py
+```
+
+Send a request:
 ```bash
 curl -X POST "http://localhost:8000/chat" \
   -H "Content-Type: application/json" \
   -d '{"message": "Send an email to test@example.com"}'
 ```
 
-### Python Client
-```python
-import requests
+## 🧪 Testing
 
-response = requests.post(
-    "http://localhost:8000/chat",
-    json={"message": "What can you do?"}
-)
-print(response.json()["response"])
+```bash
+# Quick test
+python3 test_agent.py
+
+# Full test suite
+python3 test_suite.py
 ```
 
 ## 📁 Project Structure
 
 ```
 aiagent/
-├── agent.py              # Main agent implementation
-├── api_server.py         # FastAPI server
+├── agent.py              # Main agent (core logic)
+├── api_server.py         # FastAPI REST API
+├── test_agent.py         # Quick test script
 ├── test_suite.py         # Comprehensive tests
-├── test_agent.py         # Simple test script
 ├── setup_keys.py         # Interactive API key setup
-├── requirements.txt      # Python dependencies
-├── Dockerfile            # Docker configuration
-├── docker-compose.yml    # Docker Compose setup
-├── .env                  # API keys (not in git)
-├── .gitignore            # Git ignore rules
-├── README.md             # This file
-└── DEPLOYMENT.md         # Deployment guide
+├── requirements.txt      # Dependencies
+├── Dockerfile            # Docker config
+└── docker-compose.yml    # Docker Compose setup
 ```
 
-## 🏗️ Architecture
+## 🐳 Docker Deployment
 
-- **LlamaIndex**: Agent orchestration and tool management
-- **OpenAI GPT-4o-mini**: Reasoning and task planning
-- **Arcade**: Gmail/Calendar/Docs integration
-- **Vapi**: Voice call capabilities
-- **FastAPI**: REST API wrapper
+```bash
+docker-compose up -d
+```
 
 ## 📚 Documentation
 
-- [Deployment Guide](DEPLOYMENT.md) - Comprehensive deployment instructions
-- [Setup Guide](SETUP.md) - API key setup instructions
+- [Deployment Guide](DEPLOYMENT.md) - Detailed deployment instructions
+- [Setup Guide](SETUP.md) - API key setup help
 
-## 🔒 Security
+## 🔑 Getting API Keys
 
-- Never commit `.env` files
-- Use environment variables in production
-- Enable HTTPS in production
-- Consider adding API authentication
+1. **OpenAI**: https://platform.openai.com/api-keys
+2. **Arcade**: https://arcade.chat (for Gmail integration)
+3. **Vapi**: https://vapi.ai (for voice calls)
 
-## 🚢 Deployment
+## 🛠️ Built With
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment instructions including:
-- Local deployment
-- Docker deployment
-- Cloud platforms (Railway, Render, Heroku, AWS, GCP)
-- Monitoring and health checks
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+- [LlamaIndex](https://www.llamaindex.ai/) - Agent orchestration
+- [OpenAI GPT-4o-mini](https://openai.com/) - AI reasoning
+- [FastAPI](https://fastapi.tiangolo.com/) - REST API framework
+- [Arcade](https://arcade.chat) - Gmail integration
+- [Vapi](https://vapi.ai) - Voice call platform
 
 ## 📝 License
 
-This project is open source and available under the MIT License.
-
-## 🙏 Acknowledgments
-
-- Built following the guide: "HOW TO EASILY BUILD AN AI AGENT IN <100 LINES OF CODE"
-- Uses [LlamaIndex](https://www.llamaindex.ai/) for agent orchestration
-- Powered by [OpenAI](https://openai.com/)
-- Integrations via [Arcade](https://arcade.chat) and [Vapi](https://vapi.ai)
-
-## 📞 Support
-
-For issues and questions, please open an issue on GitHub.
+MIT License - Feel free to use and modify!
 
 ---
 
-**Built with ❤️ in under 100 lines of core code**
-
+**Built with ❤️ - Simple, powerful, and ready to use**

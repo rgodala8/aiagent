@@ -85,8 +85,8 @@ def chat(message: str):
 # 5. Example Usage
 if __name__ == "__main__":
     response = chat(
-        "Call +14155550123 and read the appointment reminder, "
-        "then email the transcript to alice@example.com"
+        "Call +14044314373 and read the appointment reminder, "
+        "then email the transcript to rityag@gmail.com"
     )
     print(response)
 

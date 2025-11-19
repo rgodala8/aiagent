@@ -1,0 +1,13 @@
+# API Keys Configuration Template
+# Copy this content to a file named .env in the same directory
+# Or run: python setup_keys.py
+
+OPENAI_API_KEY=your_openai_api_key_here
+ARCADE_API_KEY=your_arcade_api_key_here
+VAPI_API_KEY=your_vapi_api_key_here
+
+# How to get API keys:
+# 1. OpenAI: https://platform.openai.com/api-keys
+# 2. Arcade: https://arcade.chat
+# 3. Vapi: https://vapi.ai
+

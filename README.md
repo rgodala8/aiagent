@@ -122,4 +122,4 @@ MIT License - Feel free to use and modify!
 
 ---
 
-**Built with ❤️ - Simple, powerful, and ready to use**
+Simple, powerful, and ready to use**

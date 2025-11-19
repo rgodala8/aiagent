@@ -9,7 +9,8 @@ venv/
 .env
 .git
 .gitignore
-*.md
 .DS_Store
 test_*.py
+*.md
+!.dockerignore
 
